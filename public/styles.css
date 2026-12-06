@@ -194,8 +194,12 @@ hr{
 }
 .app-footer{
   width:100%;
-  margin:16px 0 0;
-  padding:0;
+  min-height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:24px 0 0;
+  padding:12px;
   color:var(--muted);
   font-size:12px;
   line-height:1.35;
