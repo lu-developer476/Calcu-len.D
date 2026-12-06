@@ -14,9 +14,10 @@
 }
 
 *{box-sizing:border-box}
-html,body{height:100%}
+html,body{min-height:100%}
 body{
   margin:0;
+  min-width:320px;
   font-family: "Rajdhani", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
   letter-spacing: 0.2px;
   background:
@@ -31,7 +32,7 @@ a{color:var(--accent)}
 .container{
   max-width: 980px;
   margin: 0 auto;
-  padding: 28px 18px 42px;
+  padding: 28px 18px 18px;
 }
 
 .topbar{
@@ -39,6 +40,7 @@ a{color:var(--accent)}
   align-items:center;
   justify-content:space-between;
   gap:16px;
+  flex-wrap:wrap;
   padding: 14px 16px;
   border: 1px solid var(--border);
   background: rgba(0,0,0,0.22);
@@ -84,19 +86,17 @@ a{color:var(--accent)}
 .sub{
   margin: 0 0 20px;
   color: var(--muted);
-  max-width: 68ch;
+  width:100%;
+  max-width:none;
 }
 
 .grid{
   display:grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: 16px;
 }
-@media (max-width: 860px){
-  .grid{grid-template-columns:1fr}
-}
-
 .card{
+  min-width:0;
   border: 1px solid var(--border);
   background: linear-gradient(180deg, var(--panel2), rgba(0,0,0,0.18));
   border-radius: 22px;
@@ -111,13 +111,9 @@ a{color:var(--accent)}
 }
 .row{
   display:grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
-@media (max-width: 520px){
-  .row{grid-template-columns:1fr}
-}
-
 label{
   display:block;
   font-size: 12px;
@@ -125,6 +121,7 @@ label{
   margin: 0 0 6px;
 }
 input,select{
+  min-width:0;
   font-family: inherit;
   width:100%;
   padding: 12px 12px;
@@ -141,11 +138,12 @@ input:focus,select:focus{
 
 .actions{
   display:flex;
-  gap:10px;
   flex-wrap:wrap;
+  gap:10px;
   margin-top: 12px;
 }
 button{
+  flex:1 1 140px;
   font-family: inherit;
   border: 1px solid var(--border);
   background: rgba(0,255,213,0.14);
@@ -166,6 +164,7 @@ button.danger:hover{background: rgba(255,77,109,0.18)}
 
 .kpi{
   display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 .kpi .box{
@@ -175,7 +174,8 @@ button.danger:hover{background: rgba(255,77,109,0.18)}
   padding: 14px;
 }
 .big{
-  font-size: 32px;
+  font-size: clamp(24px, 2.4vw, 32px);
+  overflow-wrap:anywhere;
   font-weight: 800;
   letter-spacing: -0.6px;
 }
@@ -191,6 +191,15 @@ hr{
   margin-top: 18px;
   color: var(--muted);
   font-size: 12px;
+}
+.app-footer{
+  width:100%;
+  margin:16px 0 0;
+  padding:0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.35;
+  text-align:center;
 }
 .badge{
   display:inline-flex;
@@ -211,4 +220,37 @@ hr{
 .text-cyber-gold{
   color:#ffd84d;
   font-weight:700;
+}
+
+@media (max-width: 860px){
+  .container{max-width:760px; padding:24px 18px 16px}
+  .grid{grid-template-columns:minmax(0, 1fr)}
+}
+
+@media (max-width: 680px){
+  .topbar{flex-direction:column; align-items:stretch; gap:12px}
+  .nav{width:100%; justify-content:flex-start}
+  .pill{flex:1 1 180px; text-align:center}
+  .actions button{flex:1 1 130px}
+}
+
+@media (max-width: 520px){
+  .container{padding:16px 12px 14px}
+  .topbar{padding:13px; border-radius:16px}
+  .nav{gap:8px}
+  .pill{flex:1 1 calc(50% - 8px); min-width:0; padding:9px 8px}
+  .h1{margin:22px 0 8px; font-size:clamp(25px, 7vw, 34px)}
+  .sub{margin-bottom:16px}
+  .card{padding:15px; border-radius:18px}
+  .row{grid-template-columns:minmax(0, 1fr)}
+  .kpi{grid-template-columns:minmax(0, 1fr)}
+  .big{font-size:clamp(25px, 8vw, 32px)}
+  .actions{display:grid; grid-template-columns:minmax(0, 1fr)}
+  .actions button{width:100%; min-height:44px}
+  input,select{font-size:16px}
+  .badge{max-width:100%; flex-wrap:wrap; border-radius:14px}
+}
+
+@media (max-width: 360px){
+  .pill{flex-basis:100%}
 }
