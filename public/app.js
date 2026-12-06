@@ -36,7 +36,7 @@ function renderFooter() {
   const footer = $("appFooter");
   if (!footer) return;
 
-  footer.innerHTML = `© 2026 Todos los derechos reservados - Diseño y Programación realizado por <a href="https://www.linkedin.com/in/l-montenegro/" target="_blank" rel="noopener noreferrer">Lucas Montenegro</a> ®`;
+  footer.innerHTML = `© ${new Date().getFullYear()} Todos los derechos reservados - Diseño y Programación realizado por <a href="https://www.linkedin.com/in/l-montenegro/" target="_blank" rel="noopener noreferrer">Lucas Montenegro</a> ®`;
 }
 
 const setUsdControlsEnabled = (enabled) => {
