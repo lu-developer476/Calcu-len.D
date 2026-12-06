@@ -41,7 +41,7 @@ a{color:var(--accent)}
   justify-content:space-between;
   gap:16px;
   flex-wrap:wrap;
-  padding: 14px 16px;
+  padding: 0 16px 14px;
   border: 1px solid var(--border);
   background: rgba(0,0,0,0.22);
   border-radius: 18px;
@@ -236,7 +236,7 @@ hr{
 
 @media (max-width: 520px){
   .container{padding:16px 12px 14px}
-  .topbar{padding:13px; border-radius:16px}
+  .topbar{padding:0 13px 13px; border-radius:16px}
   .nav{gap:8px}
   .pill{flex:1 1 calc(50% - 8px); min-width:0; padding:9px 8px}
   .h1{margin:22px 0 8px; font-size:clamp(25px, 7vw, 34px)}
